@@ -1,0 +1,13 @@
+name: Test recon download
+on: { push: { branches: [test-recon-download] } }
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          for c in "202409270330 6" "202008040400 5" "201909061430 6" "201809141130 6"; do
+            set -- $c; echo "CASE $1"; /usr/bin/time -f "SEC %e" python3 recon/recon_gr.py --archive $1 --hours $2 2>&1 | grep -v Placefiles; done
+          cd recon/Placefiles; ls -l *.txt; grep -hoE '"(SFC|FL)[^"]*mph"' *_recon.txt | sort | uniq -c | sort -rn | head -40
+          grep -hoE '(HELENE|ISAIAS|DORIAN|FLORENCE) vortex fix  [0-9:]+Z [0-9/]+' *_vortex.txt | sort -u
