@@ -6,6 +6,18 @@ Created by Ricky Matthews.
 
 Plots NOAA MRMS FLASH flash-flood data in GR2Analyst / GRLevel2.
 
+### Web links (nothing to install)
+
+Pick a product at https://wxrjm.github.io/GRLevelX/ and add its link in the Placefile Manager,
+for example `https://wxrjm.github.io/GRLevelX/ffg01.txt`.
+
+- Fixed area: 300 km around KAKQ. No hover readout.
+- Rebuilt about every 5 minutes; GitHub can run late.
+- Shading only shows on radar scans from 15 minutes before to 45 minutes after the data time.
+- GitHub pauses the schedule after 60 days with no repository activity.
+
+### Run on your PC (follows your radar, has the hover readout)
+
 1. Install [Python](https://www.python.org/downloads/).
 2. Download both files in `mrms-flash` into one folder (or use **Code > Download ZIP**).
 3. Double-click `Start_FLASH.bat` and leave its window open.

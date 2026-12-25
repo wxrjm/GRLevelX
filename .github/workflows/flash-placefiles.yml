@@ -1,0 +1,43 @@
+name: FLASH placefiles
+
+on:
+  schedule:
+    - cron: "3-59/5 * * * *"    # every 5 minutes (GitHub often runs these late)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["mrms-flash/**", ".github/workflows/flash-placefiles.yml"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: flash-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet numpy pillow
+      - run: python mrms-flash/build_static.py site "https://wxrjm.github.io/GRLevelX"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - id: pages
+        uses: actions/deploy-pages@v5
