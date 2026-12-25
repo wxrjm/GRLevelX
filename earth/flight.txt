@@ -1,0 +1,14 @@
+// Hurricane Hunter recon - NHC HDOB and vortex messages
+Placefile
+{
+ Title = "Recon flight-level wind - no recent flights"
+ Refresh = 60
+ Define Font { Handle = "f1" Face = "Arial" Size = 13 Bold = true }
+ Define Font { Handle = "f2" Face = "Arial" Size = 17 Bold = true }
+ Define Iconsheet { Handle = "barbs" File = "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/barbs.png" nIcons = { 10, 5 } Center = { 41, 41 } }
+ Define Iconsheet { Handle = "barbs2" File = "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/barbs2.png" nIcons = { 10, 5 } Center = { 41, 41 } }
+ Define Iconsheet { Handle = "barbs3" File = "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/barbs3.png" nIcons = { 10, 5 } Center = { 41, 41 } }
+ Define Iconsheet { Handle = "dots" File = "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/dots.png" nIcons = { 10, 2 } Center = { 8, 8 } }
+ Define Iconsheet { Handle = "planes" File = "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/planes.png" nIcons = { 3, 1 } Center = { 21, 21 } }
+ Define Iconsheet { Handle = "vortex" File = "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/vortex.png" nIcons = { 3, 1 } Center = { 21, 21 } }
+}
