@@ -1,0 +1,38 @@
+name: Live recon placefiles
+
+# Checks NHC for Hurricane Hunter flights. While one is up, the job keeps running
+# and pushes fresh placefiles to the "live" branch each time new data arrives.
+on:
+  schedule:
+    - cron: "4-59/10 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["recon/recon_gr.py", ".github/workflows/recon-live.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: recon-live
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+      - name: Open the live branch
+        run: |
+          if git fetch --depth 1 origin live; then
+            git worktree add --detach live FETCH_HEAD
+          else
+            git worktree add --detach --no-checkout live HEAD
+            git -C live read-tree --empty
+          fi
+      - name: Publish
+        run: |
+          python3 recon/recon_gr.py --publish live --minutes 330 \
+            --root "https://raw.githubusercontent.com/${{ github.repository }}/live" \
+            --then "bash recon/push_live.sh"

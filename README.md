@@ -44,3 +44,19 @@ Draws NOAA MRMS rotation tracks in GR2Analyst, live or for past events back to O
 - Map numbers are peak azimuthal shear in 0.001/s, so 24 means 0.024 /s.
 - The 30 and 60 minute tracks update every 2 minutes, the longer ones every 30.
 - Unofficial tool. Tracks can include noise and bad velocity data, so check them against the radar.
+
+## Hurricane Hunter recon ([recon](recon))
+
+Wind barbs, surface wind estimates and vortex fixes from recon flights, animated with the radar loop.
+
+### Web link (nothing to install)
+
+Add `https://raw.githubusercontent.com/wxrjm/GRLevelX/live/recon.txt` in the Placefile Manager and start polling.
+
+- Checks NHC for flights about every 10 minutes, then every 75 seconds while one is up. GitHub can hold an old copy for up to 5 minutes.
+- Other views, GREarth links and past storms are in the [recon notes](recon/README.md).
+- GitHub pauses the schedule after 60 days with no repository activity.
+
+### Run on your PC (fastest updates, and past storms)
+
+Download `recon_gr.py` and `Start_Recon.bat` from `recon` into one folder, double-click `Start_Recon.bat`, and open `http://127.0.0.1:8766/`.
