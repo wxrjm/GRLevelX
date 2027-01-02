@@ -1,0 +1,11 @@
+; Hurricane Hunter recon - NHC HDOB and vortex messages
+Title: Recon flight-level wind - no recent flights
+RefreshSeconds: 60
+Font: 1, 12, 1, "Arial"
+Font: 2, 15, 1, "Arial"
+IconFile: 1, 82, 82, 41, 41, "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/barbs.png"
+IconFile: 2, 82, 82, 41, 41, "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/barbs2.png"
+IconFile: 3, 82, 82, 41, 41, "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/barbs3.png"
+IconFile: 4, 16, 16, 8, 8, "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/dots.png"
+IconFile: 5, 42, 42, 21, 21, "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/planes.png"
+IconFile: 6, 42, 42, 21, 21, "https://raw.githubusercontent.com/wxrjm/GRLevelX/live/icons/vortex.png"
